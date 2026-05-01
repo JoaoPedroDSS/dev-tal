@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corvofy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="player_musica">
+        <img src="../midias/thumb.jpg" alt="capa de pheonix wright" class="capa">
+
+       <div class="titulo-wrapper">
+            <span class="titulo">
+        Fenix Verissimo - Advogados de primeira trilha sonora - Pursuit -
+            <span class="titulo-duplicado">Fenix Verissimo Advogados de primeira trilha sonora - Pursuit -</span>
+            </span>
+
+        </div>
+
+        <!--CONTAINER DA BARRA DE PROGRESSO-->>
+        <div class="container-progresso">
+            <div class="barra-progresso" id="barraProgresso"></div>
+            <div class="thumb-progresso" id="thumbProgresso"></div>
+        </div>
+
+        <!--TEMPOS-->
+        <div class="tempo-wrapper">
+            <span id="tempoAtual" class="tempo">0:00</span>
+            <span id="duracao" class="tempo">0:00</span>
+        </div>
+
+
+        <button id="botao_musica" class="botao_musica" atualizarBotao(tocando)> 
+          <img src="../icones/play.png" class="play icone active" alt="play">
+          <img src="../icones/pause.png" class="icone pause" alt="pause">
+        </button>
+
+        <audio id="audio" src="../midias/pursuit(audio).mp3" preload="auto"></audio>
+    </div>
+   
+</body>
+
+<script src="script.js"></script>
+</html>

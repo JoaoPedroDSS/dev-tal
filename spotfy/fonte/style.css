@@ -1,0 +1,200 @@
+/* ==================== RESET + BASE ==================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: #0A0814;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ==================== CARD ==================== */
+.player_musica {
+    width: 92vw;
+    max-width: 380px;
+    padding: 24px 20px;
+    background: rgba(22, 18, 31, 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(159, 75, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+
+    overflow: hidden;
+}
+
+/* ==================== Imagem da capa ==================== */
+.capa {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ==================== TITULO COM ANIMAÇÃO ==================== */
+.titulo-wrapper{
+    width: 100%;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+.titulo {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #F0EFFF;
+    gap: 80px;
+    display: inline-block;
+    min-width: 100%;
+
+    animation: moverTexto 14s linear infinite;
+}
+.titulo-wrapper:hover .titulo{
+    animation-play-state: paused ;
+    transform: translateX(0) !important;
+}
+@keyframes moverTexto {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.titulo-duplicado{
+    display: none;
+    
+}
+
+
+/* ==================== BOTÃO PLAY ====================*/
+.botao_musica {
+    width: 68px;
+    height: 68px;
+    background: #9F4BFF;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(159, 75, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+}
+.botao_musica:hover {
+    transform: scale(1.08);
+}
+
+.icone{
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    opacity: 0;
+    transition: transform 0.3s ease;
+}
+
+.icone.active{
+    opacity: 1;
+}
+
+.botao_musica.playing {
+    background: #1ED760;   /* Verde bonito */
+}
+
+/* ========================== BARRA DE PROGRESSO ======================== */
+
+.container-progresso {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+    position: relative;
+    cursor: pointer;
+    margin: 8px 0;
+}
+
+.barra-progresso {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(to right, #9F4BFF, #1ED760);
+    border-radius: 9999px;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.progresso-thumb{
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: white;
+    border: 2px solid #9F4BFF ;
+    border-radius: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 0%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.container-progresso:hover .progresso-thumb {
+    opacity: 1;
+}
+
+/*==================== TEMPOS ====================*/
+
+.tempo-wrapper{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #b3b3b3;
+    margin-top: 4px;
+}
+
+.tempo{
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500 ;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .player_musica { padding: 28px 20px; }
+    .capa { max-width: 100%; }
+    .titulo { font-size: 1.25rem; }
+    .botao_musica { width: 78px; height: 78px; }
+}
+
+ /*AQUI ACABA*/
